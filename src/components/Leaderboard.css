@@ -1,0 +1,211 @@
+/* Leaderboard Styles */
+.leaderboard-container {
+  width: 100%;
+  background: transparent;
+}
+
+.leaderboard-header {
+  margin-bottom: 16px;
+}
+
+.leaderboard-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.leaderboard-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  color: var(--text-primary);
+}
+
+.leaderboard-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--card-border-hover);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.leaderboard-item.top-three {
+  background: var(--accent-light);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.leaderboard-item.top-three:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+/* Ensure ranks 4+ have proper dark background and readable text */
+.leaderboard-item:not(.top-three) {
+  background: var(--card) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.leaderboard-item:not(.top-three):hover {
+  background: var(--card-hover) !important;
+  border-color: var(--card-border-hover) !important;
+}
+
+.leaderboard-item.current-user {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+}
+
+.leaderboard-item.current-user:hover {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.leaderboard-rank {
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Style rank numbers (4, 5, etc.) differently from medals */
+.leaderboard-item:not(.top-three) .leaderboard-rank {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary) !important;
+  background: var(--bg-tertiary) !important;
+  border-radius: var(--radius-full);
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--card-border) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.leaderboard-item:not(.top-three) .leaderboard-rank:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--card-border-hover) !important;
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.leaderboard-user {
+  flex: 1;
+  min-width: 0;
+}
+
+.leaderboard-username {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ensure text is readable in ranks 4+ */
+.leaderboard-item:not(.top-three) .leaderboard-username {
+  color: var(--text-primary) !important;
+}
+
+.leaderboard-item:not(.top-three) .leaderboard-stats {
+  color: var(--text-muted) !important;
+}
+
+.leaderboard-item:not(.top-three) .leaderboard-time {
+  color: var(--accent) !important;
+  font-weight: 700;
+}
+
+.you-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}
+
+.leaderboard-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.separator {
+  opacity: 0.5;
+  color: var(--text-muted);
+}
+
+.leaderboard-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  white-space: nowrap;
+}
+
+.leaderboard-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--card-border);
+  border-radius: var(--radius-md);
+  opacity: 0.7;
+}
+
+.leaderboard-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.leaderboard-loading,
+.leaderboard-error {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: transparent;
+}
+
+.leaderboard-error {
+  color: var(--danger);
+}
+
+
