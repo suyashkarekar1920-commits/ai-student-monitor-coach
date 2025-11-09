@@ -133,7 +133,7 @@ export default function ProgressGamification({ focusPercent, sessionSeconds, use
       const xpForNextLevel = currentLevel * 100
       
       // Check for level up
-      if (newXp >= xpForNextLevel) {
+        if (newXp >= xpForNextLevel) {
         const newLevel = currentLevel + 1
         const carryoverXp = newXp - xpForNextLevel
         setLevel(newLevel)

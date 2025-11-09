@@ -85,21 +85,21 @@ export default function Login({ onLoginSuccess }) {
 
     try {
       // Try API first
-      try {
-        const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register'
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: formData.username,
-            password: formData.password
-          })
+    try {
+      const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: formData.username,
+          password: formData.password
         })
+      })
 
         if (response.ok) {
           const contentType = response.headers.get('content-type')
           if (contentType && contentType.includes('application/json')) {
-            const data = await response.json()
+      const data = await response.json()
             // Store token and user info
             localStorage.setItem('token', data.token || 'local-token')
             localStorage.setItem('user', JSON.stringify(data.user))

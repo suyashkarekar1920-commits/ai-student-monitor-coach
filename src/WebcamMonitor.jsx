@@ -399,7 +399,7 @@ export default function WebcamMonitor({ onFocusUpdate, onEyeState, onFaceDetecte
         // If only one eye is visible, use that eye's value with penalty
         if (leftScore > 0.001 && rightScore > 0.001) {
           // Both eyes visible - average them
-          frameValue = (leftNormalized + rightNormalized) / 2
+        frameValue = (leftNormalized + rightNormalized) / 2
         } else if (leftScore > 0.001) {
           // Only left eye visible
           frameValue = leftNormalized * 0.7 // Penalty for partial visibility
