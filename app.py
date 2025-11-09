@@ -15,7 +15,13 @@ import requests
 from functools import wraps
 
 app = Flask(__name__, static_folder='dist', static_url_path='')
-CORS(app)
+
+# CORS configuration - allow all origins in development, specific origins in production
+cors_origins = os.environ.get('CORS_ORIGINS', '*')
+if cors_origins == '*':
+    CORS(app)  # Allow all origins (development)
+else:
+    CORS(app, origins=cors_origins.split(','))  # Allow specific origins (production)
 
 # Configuration
 DB_PATH = 'sessions.db'
